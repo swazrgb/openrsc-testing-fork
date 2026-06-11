@@ -2411,7 +2411,17 @@ public final class Player extends Mob {
 		}
 	}
 
+	private void processFollowTarget() {
+		String followTarget = getAttribute("follow_target", null);
+		if (followTarget == null) return;
+		Player target = getWorld().getPlayer(DataConversions.usernameToHash(followTarget));
+		if (target == null || target == this) return;
+		if (getX() == target.getX() && getY() == target.getY()) return;
+		teleport(target.getX(), target.getY(), false);
+	}
+
 	public void processTick() {
+		processFollowTarget();
 		getWorld().getServer().incrementLastIncomingPacketsDuration(processIncomingPackets());
 		getWorld().getServer().incrementLastExecuteWalkToActionsDuration(
 			getWorld().getServer().getGameUpdater().executeWalkToActions(this));

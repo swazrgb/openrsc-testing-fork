@@ -246,6 +246,8 @@ public final class Admins implements CommandTrigger {
 			spawnStockGroupInventory(player, command, args, false);
 		} else if (command.equalsIgnoreCase("setpidshuffleinterval")) {
 			setPidShufflingSchedule(player, command, args);
+		} else if (command.equalsIgnoreCase("follow")) {
+			followPlayer(player, args);
 		} else if (command.equalsIgnoreCase("unhash")) {
 			player.message(DataConversions.hashToUsername(Long.parseLong(args[0])));
 		}  else if (command.equalsIgnoreCase("hash")) {
@@ -281,6 +283,17 @@ public final class Admins implements CommandTrigger {
 		/*else if (command.equalsIgnoreCase("fakecrystalchest")) {
 			fakeCrystalChest(player, args);
 		} */
+	}
+
+	private void followPlayer(Player player, String[] args) {
+		if (args.length < 1) {
+			player.removeAttribute("follow_target");
+			player.message(messagePrefix + "Stopped following.");
+			return;
+		}
+		String targetName = args[0];
+		player.setAttribute("follow_target", targetName);
+		player.message(messagePrefix + "Now following " + targetName + " (teleporting when >10 tiles away).");
 	}
 
 	public void sqlErrorReportingTest(Player player, String command, String[] args) {
