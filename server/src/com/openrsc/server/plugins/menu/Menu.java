@@ -64,7 +64,8 @@ public class Menu {
 		player.setMenu(this);
 		ActionSender.sendMenu(player, option);
 		long start = System.currentTimeMillis();
-		while (System.currentTimeMillis() - start <= 19500 && player.getMenu() != null && player.getOption() == -1) {
+		long timeout = player.getConfig().scaledGameMs(19500);
+		while (System.currentTimeMillis() - start <= timeout && player.getMenu() != null && player.getOption() == -1) {
 			delay();
 		}
 

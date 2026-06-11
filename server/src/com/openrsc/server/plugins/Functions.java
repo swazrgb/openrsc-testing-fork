@@ -264,7 +264,7 @@ public class Functions {
 		}
 		for (final String message : messages) {
 			if (deliverMessage(player, npc, message)) return;
-			delay(normalizeTicks(calcDelay(message), player.getConfig().GAME_TICK));
+			delay(calcDelay(message));
 		}
 	}
 
@@ -313,7 +313,7 @@ public class Functions {
 
 	public static void say(final Player player, final String message) {
 		player.getUpdateFlags().setChatMessage(new ChatMessage(player, message, player));
-		delay(normalizeTicks(calcDelay(message), player.getConfig().GAME_TICK));
+		delay(calcDelay(message));
 	}
 
 	public static int multi(final Player player, final String... options) {
@@ -378,7 +378,7 @@ public class Functions {
 		final boolean hasBeenFiveMinutes = currentTime - start > normalizeTicks(500, tick) * (long)tick;
 
 		return (hasBeenFiveMinutes ||
-			(npc != null && npc.getPlayerWantsNpc() && System.currentTimeMillis() - start >= 20000L) ||
+			(npc != null && npc.getPlayerWantsNpc() && System.currentTimeMillis() - start >= player.getConfig().scaledGameMs(20000L)) ||
 			player.getMenuHandler() == null);
 	}
 
@@ -673,7 +673,7 @@ public class Functions {
 				}
 			}
 
-			delay(normalizeTicks(calcDelay(message), player.getConfig().GAME_TICK));
+			delay(calcDelay(message));
 		}
 	}
 

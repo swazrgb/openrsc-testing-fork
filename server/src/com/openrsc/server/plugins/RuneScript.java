@@ -249,7 +249,7 @@ public class RuneScript {
 		}
 		for (final String message : messages) {
 			if (Functions.deliverMessage(player, npc, message)) return;
-			delay(Functions.normalizeTicks(Functions.calcDelay(message), player.getConfig().GAME_TICK));
+			delay(Functions.calcDelay(message));
 		}
 	}
 
@@ -1319,7 +1319,7 @@ public class RuneScript {
 				}
 			}
 
-			delay(Functions.normalizeTicks(Functions.calcDelay(message), player.getConfig().GAME_TICK));
+			delay(Functions.calcDelay(message));
 		}
 	}
 

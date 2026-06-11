@@ -51,7 +51,7 @@ public final class NpcTalkTo implements PayloadProcessor<TargetMobStruct, Opcode
 						&& npc.getNpcInteraction() == NpcInteraction.NPC_TALK_TO
 						&& otherPlayer != null && otherPlayer.getMenuHandler() != null
 						&& npc.getMultiTimeout() != -1
-						&& System.currentTimeMillis() - npc.getMultiTimeout() >= 20000L) {
+						&& System.currentTimeMillis() - npc.getMultiTimeout() >= player.getConfig().scaledGameMs(20000L)) {
 						otherPlayer.setMultiEndedEarly(true);
 						otherPlayer.resetMenuHandler();
 						npc.setInteractingPlayer(null);
