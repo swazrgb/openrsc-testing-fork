@@ -99,7 +99,7 @@ public class UndergroundPassDungeonFloor implements OpLocTrigger, OpBoundTrigger
 				delay(3);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), 97, obj.getDirection(), obj
 					.getType()));
-				addloc(obj.getWorld(), obj.getLoc(), 10000);
+				addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(10000));
 				mes("you search through the remains");
 				delay(3);
 				if (!player.getCarriedItems().hasCatalogID(ItemId.IBANS_ASHES.id(), Optional.of(false))) {

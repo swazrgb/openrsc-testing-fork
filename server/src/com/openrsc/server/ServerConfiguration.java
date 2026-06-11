@@ -28,6 +28,31 @@ public class ServerConfiguration {
 	public int GAME_TICK = 640;
 	public int WALKING_TICK = 640;
 
+	/**
+	 * Default game tick in ms, used as the reference for {@link #scaledGameMs}.
+	 * Authentic RSC ran at 640ms/tick; raw ms thresholds in the codebase
+	 * (e.g. {@code GroundItem}'s 64000ms public-visibility window) were
+	 * written assuming this rate.
+	 */
+	public static final int DEFAULT_GAME_TICK = 640;
+
+	/**
+	 * Scale a wall-clock duration written for the default 640ms tick rate
+	 * to match this server's actual {@link #GAME_TICK}. So in-game timers
+	 * elapse at the same in-game pace regardless of how fast the server
+	 * ticks — a "64-second" ground-item window stays 100 ticks long.
+	 *
+	 * <p>For the default 640ms tick this is the identity; for a 100ms
+	 * test-server tick, {@code scaledGameMs(64000) == 10000}.
+	 *
+	 * <p>Use ONLY for game-time durations. Real-time / anti-cheat / network
+	 * thresholds (heartbeat, AFK detection, login throttles, ban lengths)
+	 * must keep raw ms — those don't speed up just because the world does.
+	 */
+	public long scaledGameMs(long defaultTickMs) {
+		return defaultTickMs * GAME_TICK / DEFAULT_GAME_TICK;
+	}
+
 	public String SERVER_NAME;
 	public String SERVER_NAME_WELCOME;
 	public String WELCOME_TEXT;

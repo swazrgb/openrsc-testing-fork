@@ -597,7 +597,7 @@ public class TempleOfIkov implements QuestInterface, TalkNpcTrigger,
 			player.getWorld().replaceGameObject(obj,
 				new GameObject(obj.getWorld(), obj.getLocation(), COMPLETE_LEVER, obj.getDirection(), obj
 					.getType()));
-			player.getWorld().delayedSpawnObject(obj.getLoc(), 15000);
+			player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(15000));
 		}
 	}
 

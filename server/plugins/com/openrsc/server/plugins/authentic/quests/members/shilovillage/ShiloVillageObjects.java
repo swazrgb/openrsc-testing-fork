@@ -59,10 +59,10 @@ public class ShiloVillageObjects implements OpLocTrigger, UseLocTrigger {
 			if (command.equalsIgnoreCase("Open")) {
 				if (player.getCache().hasKey("tomb_door_shilo")) {
 					if (player.getY() >= 3632) {
-						changeloc(obj, 800, 497);
+						changeloc(obj, (int) config().scaledGameMs(800), 497);
 						player.teleport(377, 3631);
 					} else {
-						changeloc(obj, 800, 497);
+						changeloc(obj, (int) config().scaledGameMs(800), 497);
 						player.teleport(377, 3633);
 					}
 					return;
@@ -634,7 +634,7 @@ public class ShiloVillageObjects implements OpLocTrigger, UseLocTrigger {
 				delay(3);
 				mes("Stepping out of the door, with grinning teeth they push the huge doors open.");
 				delay(3);
-				changeloc(obj, 800, 497);
+				changeloc(obj, (int) config().scaledGameMs(800), 497);
 				player.teleport(377, 3631);
 				if (!player.getCache().hasKey("tomb_door_shilo")) {
 					player.getCache().store("tomb_door_shilo", true);

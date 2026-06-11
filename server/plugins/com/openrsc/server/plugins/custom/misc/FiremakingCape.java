@@ -34,7 +34,7 @@ public class FiremakingCape implements OpInvTrigger {
 		mes("You concentrate the power of the sun to create a fire");
 
 		// Remove logs and add fire scenery.
-		final int duration = 90000;
+		final int duration = (int) Functions.config().scaledGameMs(90000);
 		final GameObject fire = new GameObject(player.getWorld(), player.getLocation(), 97, 0, 0);
 		player.getWorld().registerGameObject(fire);
 		player.getWorld().getServer().getGameEventHandler().add(

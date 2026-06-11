@@ -260,7 +260,7 @@ public class TribalTotem implements QuestInterface, TalkNpcTrigger,
 					GameObject obj = player.getViewArea().getGameObject(
 						Point.location(558, 617));
 					player.getWorld().unregisterGameObject(obj);
-					player.getWorld().delayedSpawnObject(obj.getLoc(), 30000);
+					player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(30000));
 					mes("The employee picks up the crate");
 					delay(3);
 					n.teleport(559, 612);

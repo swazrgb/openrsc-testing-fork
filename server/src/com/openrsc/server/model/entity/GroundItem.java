@@ -161,8 +161,10 @@ public class GroundItem extends Entity {
 			return false;
 		}
 
-		// One minute and four seconds to show to all.
-		return System.currentTimeMillis() - spawnedTime <= 64000;
+		// 64 game-seconds to show to all (100 ticks at the default 640ms rate).
+		// Scaled by GAME_TICK so faster test servers don't outlive the window
+		// before the drop becomes public — see ServerConfiguration#scaledGameMs.
+		return System.currentTimeMillis() - spawnedTime <= getWorld().getServer().getConfig().scaledGameMs(64000);
 	}
 
 	@Override

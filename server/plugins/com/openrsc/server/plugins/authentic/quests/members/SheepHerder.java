@@ -251,7 +251,7 @@ public class SheepHerder implements QuestInterface, TalkNpcTrigger,
 		player.getWorld().replaceGameObject(object,
 			new GameObject(object.getWorld(), object.getLocation(), 442,
 				object.getDirection(), object.getType()));
-		player.getWorld().delayedSpawnObject(object.getLoc(), 3000);
+		player.getWorld().delayedSpawnObject(object.getLoc(), (int) config().scaledGameMs(3000));
 	}
 
 	private void sheepYell(Player player) {

@@ -112,7 +112,7 @@ public class UndergroundPassObstaclesMap3 implements OpLocTrigger {
 				player.getCarriedItems().remove(new Item(ItemId.AMULET_OF_HOLTHION.id()));
 				player.message("you place them on the chest and the chest opens");
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), DEMONS_CHEST_OPEN, obj.getDirection(), obj.getType()));
-				addloc(obj.getWorld(), obj.getLoc(), 2000);
+				addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(2000));
 				delay(2);
 				player.message("inside you find a strange dark liquid");
 				give(player, ItemId.IBANS_SHADOW.id(), 1);
@@ -132,7 +132,7 @@ public class UndergroundPassObstaclesMap3 implements OpLocTrigger {
 				if (player.getCarriedItems().getEquipment().hasEquipped(ItemId.ROBE_OF_ZAMORAK_TOP.id())
 					&& player.getCarriedItems().getEquipment().hasEquipped(ItemId.ROBE_OF_ZAMORAK_BOTTOM.id())) {
 					changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), 914, obj.getDirection(), obj.getType()));
-					addloc(obj.getWorld(), obj.getLoc(), 3000);
+					addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(3000));
 					player.teleport(792, 3469);
 					delay();
 					player.teleport(795, 3469);

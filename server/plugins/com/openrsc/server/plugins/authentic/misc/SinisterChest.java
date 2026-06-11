@@ -37,7 +37,7 @@ public class SinisterChest implements OpLocTrigger, UseLocTrigger {
 		if (item.getCatalogId() == ItemId.SINISTER_KEY.id() && obj.getID() == SINISTER_CHEST) {
 			if (player.getCarriedItems().remove(new Item(ItemId.SINISTER_KEY.id())) == -1) return;
 
-			int respawnTime = 3000;
+			int respawnTime = (int) config().scaledGameMs(3000);
 			player.message("you unlock the chest with your key");
 			changeloc(obj, respawnTime, SINISTER_CHEST_OPEN);
 			player.message("A foul gas seeps from the chest");

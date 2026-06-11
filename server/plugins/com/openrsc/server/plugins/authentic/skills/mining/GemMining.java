@@ -160,7 +160,7 @@ public class GemMining implements OpLocTrigger, UseLocTrigger {
 
 			if (!config().MINING_ROCKS_EXTENDED || DataConversions.random(1, 100) <= 39) {
 				if (object != null && object.getID() == obj.getID()) {
-					changeloc(obj, 120 * 1000, SceneryId.ROCK_GENERIC.id()); // 2 minute respawn time
+					changeloc(obj, (int) config().scaledGameMs(120 * 1000), SceneryId.ROCK_GENERIC.id()); // 2 minute respawn time
 				}
 				return;
 			}

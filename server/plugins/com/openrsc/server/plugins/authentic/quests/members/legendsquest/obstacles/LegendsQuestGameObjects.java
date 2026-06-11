@@ -125,7 +125,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 				mes("The rock moves quite easily.");
 				delay(2);
 				player.message("And the spirit of Echned Zekin seems to have disapeared.");
-				changeloc(obj, 10000, SHALLOW_WATER);
+				changeloc(obj, (int) config().scaledGameMs(10000), SHALLOW_WATER);
 				return;
 			}
 			Npc echned = ifnearvisnpc(player, NpcId.ECHNED_ZEKIN.id(), 2);
@@ -821,7 +821,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 				mes("You craft a totem pole out of the Yommi tree.");
 				delay(2);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), CRAFTED_TOTEM_POLE, obj.getDirection(), obj.getType(), player.getUsername()));
-				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, 60000, "Legends Quest Craft Totem Pole") {
+				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, (int) config().scaledGameMs(60000), "Legends Quest Craft Totem Pole") {
 					public void action() {
 						GameObject whatObject = player.getWorld().getRegionManager().getRegion(Point.location(objectX, objectY)).getGameObject(Point.location(objectX, objectY), player);
 						if (whatObject != null && whatObject.getID() == CRAFTED_TOTEM_POLE) {
@@ -842,7 +842,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 				mes("As you trim the branches from the Yommi tree.");
 				delay(2);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), TRIMMED_YOMMI_TREE, obj.getDirection(), obj.getType(), player.getUsername()));
-				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, 60000, "Legend Quest Trim Yommi Tree") {
+				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, (int) config().scaledGameMs(60000), "Legend Quest Trim Yommi Tree") {
 					public void action() {
 						GameObject whatObject = player.getWorld().getRegionManager().getRegion(Point.location(objectX, objectY)).getGameObject(Point.location(objectX, objectY), player);
 						if (whatObject != null && whatObject.getID() == TRIMMED_YOMMI_TREE) {
@@ -861,7 +861,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 				mes("You wield the Rune Axe and prepare to chop the Yommi tree.");
 				delay(2);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), CHOPPED_YOMMI_TREE, obj.getDirection(), obj.getType(), player.getUsername()));
-				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, 60000, "Legend Quest Chop Yommi Tree") {
+				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, (int) config().scaledGameMs(60000), "Legend Quest Chop Yommi Tree") {
 					public void action() {
 						GameObject whatObject = player.getWorld().getRegionManager().getRegion(Point.location(objectX, objectY)).getGameObject(Point.location(objectX, objectY), player);
 						if (whatObject != null && whatObject.getID() == CHOPPED_YOMMI_TREE) {
@@ -896,7 +896,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 			mes("It grows at a remarkable rate.");
 			delay(2);
 			changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), GROWN_YOMMI_TREE, obj.getDirection(), obj.getType(), player.getUsername()));
-			obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, 15000, "Legend Quest Water Yommi Tree") {
+			obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, (int) config().scaledGameMs(15000), "Legend Quest Water Yommi Tree") {
 				public void action() {
 					GameObject whatObject = player.getWorld().getRegionManager().getRegion(Point.location(objectX, objectY)).getGameObject(Point.location(objectX, objectY), player);
 					if (whatObject != null && whatObject.getID() == GROWN_YOMMI_TREE) {
@@ -949,7 +949,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 				mes("You start to see something growing.");
 				delay(2);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), YOMMI_TREE, obj.getDirection(), obj.getType()));
-				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, 15000, "Legends Quest Grow Yommi Tree") {
+				obj.getWorld().getServer().getGameEventHandler().add(new SingleEvent(obj.getWorld(), null, (int) config().scaledGameMs(15000), "Legends Quest Grow Yommi Tree") {
 					public void action() {
 						GameObject whatObject = player.getWorld().getRegionManager().getRegion(Point.location(objectX, objectY)).getGameObject(Point.location(objectX, objectY), player);
 						if (whatObject != null && whatObject.getID() == YOMMI_TREE) {
@@ -957,7 +957,7 @@ public class LegendsQuestGameObjects implements TakeObjTrigger, OpLocTrigger, Us
 							if (player.isLoggedIn()) {
 								player.message("The Sapling dies.");
 							}
-							addloc(obj.getWorld(), obj.getLoc(), 60000);
+							addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(60000));
 						}
 					}
 				});

@@ -254,7 +254,7 @@ public class MerlinsCrystal implements QuestInterface, TalkNpcTrigger,
 				mes("The crystal shatters");
 				delay(3);
 				player.getWorld().unregisterGameObject(obj);
-				player.getWorld().delayedSpawnObject(obj.getLoc(), (int)TimeUnit.SECONDS.toMillis(32));
+				player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(TimeUnit.SECONDS.toMillis(32)));
 				Npc merlin = ifnearvisnpc(player, NpcId.MERLIN_CRYSTAL.id(), 10);
 				if (merlin != null) {
 					npcsay(player, merlin, "Thankyou thankyou",

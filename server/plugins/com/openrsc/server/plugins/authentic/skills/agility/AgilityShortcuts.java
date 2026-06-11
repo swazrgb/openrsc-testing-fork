@@ -804,7 +804,7 @@ public class AgilityShortcuts implements OpLocTrigger,
 			player.getWorld().replaceGameObject(obj,
 				new GameObject(player.getWorld(), obj.getLocation(), 663, obj.getDirection(), obj
 					.getType()));
-			player.getWorld().delayedSpawnObject(obj.getLoc(), 60000);
+			player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(60000));
 		}
 	}
 

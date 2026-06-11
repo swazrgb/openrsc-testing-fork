@@ -63,7 +63,7 @@ public class UndergroundPassMechanismMap2 implements UseLocTrigger {
 			mes("..and tip the bolder onto its side");
 			delay(3);
 			delloc(obj);
-			addloc(obj.getWorld(), obj.getLoc(), 5000);
+			addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(5000));
 			player.message("it tumbles down the slope");
 			if (player.getQuestStage(Quests.UNDERGROUND_PASS) == 3) {
 				player.updateQuestStage(Quests.UNDERGROUND_PASS, 4);

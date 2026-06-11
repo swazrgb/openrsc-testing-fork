@@ -290,7 +290,7 @@ public final class Mining implements OpLocTrigger, UseLocTrigger {
 				}
 				if (!config().MINING_ROCKS_EXTENDED || DataConversions.random(1, 100) <= def.getDepletion()) {
 					if (def.getRespawnTime() > 0) {
-						changeloc(rock, def.getRespawnTime() * 1000, SceneryId.ROCK_GENERIC.id());
+						changeloc(rock, (int) config().scaledGameMs(def.getRespawnTime() * 1000L), SceneryId.ROCK_GENERIC.id());
 					}
 					return;
 				}

@@ -869,7 +869,7 @@ public class Waterfall_Quest implements QuestInterface, TalkNpcTrigger,
 			delay(3);
 			GameObject object = new GameObject(player.getWorld(), Point.location(player.getX(), player.getY()), 490, 0, 0);
 			player.getWorld().registerGameObject(object);
-			player.getWorld().delayedRemoveObject(object, 60000);
+			player.getWorld().delayedRemoveObject(object, (int) config().scaledGameMs(60000));
 			player.message("a tree magically sprouts around you");
 		}
 		else if (i.getCatalogId() == ItemId.BOOK_ON_BAXTORIAN.id()) {

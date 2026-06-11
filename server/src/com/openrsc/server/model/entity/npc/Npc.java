@@ -837,7 +837,7 @@ public class Npc extends Mob {
 			super.remove();
 			startRespawning();
 			setRespawning(true);
-			getWorld().getServer().getGameEventHandler().add(new DelayedEvent(getWorld(), null, (long) (def.respawnTime() * respawnMult * 1000), "Respawn NPC", DuplicationStrategy.ONE_PER_MOB) {
+			getWorld().getServer().getGameEventHandler().add(new DelayedEvent(getWorld(), null, getConfig().scaledGameMs((long) (def.respawnTime() * respawnMult * 1000)), "Respawn NPC", DuplicationStrategy.ONE_PER_MOB) {
 				public void run() {
 					n.killed = false;
 					n.setRemoved(false);

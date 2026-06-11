@@ -38,7 +38,7 @@ public class CutWeb implements UseBoundTrigger,
 			if (Formulae.cutWeb()) {
 				player.message("You slice through the web");
 				ActionSender.sendSound(player, "combat1");
-				changeloc(obj, 30000, 16);
+				changeloc(obj, (int) config().scaledGameMs(30000), 16);
 			} else {
 				player.message("You fail to cut through it");
 				delay();

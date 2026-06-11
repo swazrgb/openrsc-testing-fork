@@ -49,7 +49,7 @@ public class UndergroundPassPuzzle implements OpLocTrigger {
 			GameObject cage_closed = new GameObject(player.getWorld(), Point.location(690, 3449), CAGE, 6, 0);
 			GameObject cage_open = new GameObject(player.getWorld(), Point.location(690, 3449), CAGE + 1, 6, 0);
 			player.getWorld().registerGameObject(cage_open);
-			player.getWorld().delayedSpawnObject(cage_closed.getLoc(), 5000);
+			player.getWorld().delayedSpawnObject(cage_closed.getLoc(), (int) config().scaledGameMs(5000));
 			player.message("as the huge railing raises to the cave roof");
 			player.message("the cage lowers behind you");
 			player.teleport(690, 3451);
@@ -70,7 +70,7 @@ public class UndergroundPassPuzzle implements OpLocTrigger {
 		player.getWorld().replaceGameObject(obj,
 			new GameObject(obj.getWorld(), obj.getLocation(), 778, obj.getDirection(), obj
 				.getType()));
-		player.getWorld().delayedSpawnObject(obj.getLoc(), 1000);
+		player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(1000));
 		delay(3);
 		player.message("and off the metal grill");
 	}

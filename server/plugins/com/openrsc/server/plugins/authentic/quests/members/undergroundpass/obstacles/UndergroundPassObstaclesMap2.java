@@ -197,7 +197,7 @@ public class UndergroundPassObstaclesMap2 implements OpLocTrigger, OpBoundTrigge
 			player.getWorld().replaceGameObject(obj,
 				new GameObject(obj.getWorld(), obj.getLocation(), 826, obj.getDirection(), obj
 					.getType()));
-			player.getWorld().delayedSpawnObject(obj.getLoc(), 5000);
+			player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(5000));
 			player.damage((int) (getCurrentLevel(player, Skill.HITS.id()) / 5) + 5);
 			say(player, null, "aaarghh");
 		}
@@ -224,7 +224,7 @@ public class UndergroundPassObstaclesMap2 implements OpLocTrigger, OpBoundTrigge
 				player.message("the door slowly creeks open");
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), 723, obj.getDirection(), obj
 					.getType()));
-				addloc(obj.getWorld(), obj.getLoc(), 3000);
+				addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(3000));
 				player.teleport(766, 3417);
 				delay(2);
 				player.teleport(770, 3417);
@@ -236,7 +236,7 @@ public class UndergroundPassObstaclesMap2 implements OpLocTrigger, OpBoundTrigge
 		else if (obj.getID() == GATE_OF_ZAMORAK) {
 			changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), 723, obj.getDirection(), obj
 				.getType()));
-			addloc(obj.getWorld(), obj.getLoc(), 3000);
+			addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(3000));
 			player.teleport(766, 3417);
 			mes("you open the huge wooden door");
 			delay(3);

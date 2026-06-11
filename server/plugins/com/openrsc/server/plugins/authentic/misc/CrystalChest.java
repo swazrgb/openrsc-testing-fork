@@ -39,7 +39,7 @@ public class CrystalChest implements OpLocTrigger, UseLocTrigger {
 		if (item.getCatalogId() == ItemId.CRYSTAL_KEY.id() && obj.getID() == CRYSTAL_CHEST) {
 			if (player.getCarriedItems().remove(new Item(ItemId.CRYSTAL_KEY.id())) == -1) return;
 
-			int respawnTime = 1000;
+			int respawnTime = (int) config().scaledGameMs(1000);
 			player.message("you unlock the chest with your key");
 			changeloc(obj, respawnTime, CRYSTAL_CHEST_OPEN);
 			player.message("You find some treasure in the chest");

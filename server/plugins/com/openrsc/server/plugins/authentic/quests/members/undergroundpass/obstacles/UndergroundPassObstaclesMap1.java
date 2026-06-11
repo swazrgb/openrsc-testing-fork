@@ -184,7 +184,7 @@ public class UndergroundPassObstaclesMap1 implements OpLocTrigger {
 			GameObject bridge_open = new GameObject(obj.getWorld(), Point.location(704, 3417), 727, 2, 0);
 			GameObject bridge_closed = new GameObject(obj.getWorld(), Point.location(704, 3417), 726, 2, 0);
 			bridge_open.getWorld().registerGameObject(bridge_open);
-			bridge_closed.getWorld().delayedSpawnObject(bridge_closed.getLoc(), 10000);
+			bridge_closed.getWorld().delayedSpawnObject(bridge_closed.getLoc(), (int) config().scaledGameMs(10000));
 			player.teleport(709, 3420);
 			delay();
 			player.teleport(706, 3420);
@@ -217,7 +217,7 @@ public class UndergroundPassObstaclesMap1 implements OpLocTrigger {
 			}
 			player.message("you hear a strange mechanical sound");
 			GameObject checkObj = player.getViewArea().getGameObject(CLEAR_ROCKS, obj.getX(), obj.getY());
-			changeloc(checkObj, 3000, CLEAR_ROCKS + 1);
+			changeloc(checkObj, (int) config().scaledGameMs(3000), CLEAR_ROCKS + 1);
 			player.damage((int) (getCurrentLevel(player, Skill.HITS.id()) * 0.2D));
 			say(player, null, "aaarrghhh");
 			mes("You've triggered a trap");
@@ -233,7 +233,7 @@ public class UndergroundPassObstaclesMap1 implements OpLocTrigger {
 				obj.getWorld().replaceGameObject(obj,
 					new GameObject(obj.getWorld(), obj.getLocation(), 805, obj.getDirection(), obj
 						.getType()));
-				obj.getWorld().delayedSpawnObject(obj.getLoc(), 5000);
+				obj.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(5000));
 				player.damage((int) (getCurrentLevel(player, Skill.HITS.id()) / 6) + 1);
 				say(player, null, "aaarghh");
 			} else {
@@ -260,7 +260,7 @@ public class UndergroundPassObstaclesMap1 implements OpLocTrigger {
 						obj.getWorld().replaceGameObject(obj,
 							new GameObject(obj.getWorld(), obj.getLocation(), 805, obj.getDirection(), obj
 								.getType()));
-						obj.getWorld().delayedSpawnObject(obj.getLoc(), 5000);
+						obj.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(5000));
 						player.damage((int) (getCurrentLevel(player, Skill.HITS.id()) / 6) + 1);
 						say(player, null, "aaarghh");
 					}

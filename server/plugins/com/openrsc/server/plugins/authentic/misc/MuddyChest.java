@@ -26,7 +26,7 @@ public class MuddyChest implements OpLocTrigger, UseLocTrigger {
 		if (obj.getID() == MUDDY_CHEST && item.getCatalogId() == ItemId.MUDDY_KEY.id()) {
 			if (player.getCarriedItems().remove(new Item(ItemId.MUDDY_KEY.id())) == -1) return;
 
-			int respawnTime = 3000;
+			int respawnTime = (int) config().scaledGameMs(3000);
 			player.message("you unlock the chest with your key");
 			changeloc(obj, respawnTime, MUDDY_CHEST_OPEN);
 			player.message("You find some treasure in the chest");

@@ -147,7 +147,7 @@ public class Thieving implements OpLocTrigger, OpNpcTrigger, OpBoundTrigger {
 		// Replace stall with empty version
 		object.getWorld().replaceGameObject(object,
 			new GameObject(player.getWorld(), object.getLocation(), 341, object.getDirection(), object.getType()));
-		object.getWorld().delayedSpawnObject(object.getLoc(), stall.getRespawnTime());
+		object.getWorld().delayedSpawnObject(object.getLoc(), (int) config().scaledGameMs(stall.getRespawnTime()));
 	}
 
 	public void handleChestThieving(Player player, GameObject obj) {
@@ -197,7 +197,7 @@ public class Thieving implements OpLocTrigger, OpNpcTrigger, OpBoundTrigger {
 				break;
 		}
 		final int req = reqtemp;
-		final int respawnTime = respawnTimetmep;
+		final int respawnTime = (int) config().scaledGameMs(respawnTimetmep);
 		final ArrayList<LootItem> loot = loottemp;
 		final Point teleLoc = teleLoctemp;
 		final int xp = xptemp;
@@ -512,7 +512,7 @@ public class Thieving implements OpLocTrigger, OpNpcTrigger, OpBoundTrigger {
 
 				player.getWorld().replaceGameObject(obj,
 					new GameObject(player.getWorld(), obj.getLocation(), 340, obj.getDirection(), obj.getType()));
-				player.getWorld().delayedSpawnObject(obj.getLoc(), 150000);
+				player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(150000));
 			}
 		}
 	}

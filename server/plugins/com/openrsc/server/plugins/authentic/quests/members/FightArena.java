@@ -603,7 +603,7 @@ public class FightArena implements QuestInterface, TalkNpcTrigger,
 					player.getWorld().replaceGameObject(obj,
 						new GameObject(obj.getWorld(), obj.getLocation(), 181, obj
 							.getDirection(), obj.getType()));
-					player.getWorld().delayedSpawnObject(obj.getLoc(), 3000);
+					player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(3000));
 					servil.teleport(605, 718);
 					say(player, servil,
 						"There you go, now we need to find your father");

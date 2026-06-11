@@ -22,7 +22,7 @@ public class LeafyPalmTree implements OpLocTrigger {
 			mes("A palm leaf falls down.");
 			delay();
 			addobject(ItemId.PALM_TREE_LEAF.id(), 1, obj.getX(), obj.getY(), player);
-			changeloc(obj, 15000, 33);
+			changeloc(obj, (int) config().scaledGameMs(15000), 33);
 		}
 	}
 }

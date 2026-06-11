@@ -1280,7 +1280,7 @@ public class DoorAction {
 					"Yes, I am fearless!",
 					"No, actually, I have a bad feeling about this!");
 				if (menu == 0) {
-					changeloc(obj, 3000, SceneryId.METAL_GATE_SHILO_VILLAGE_OPEN.id());
+					changeloc(obj, (int) config().scaledGameMs(3000), SceneryId.METAL_GATE_SHILO_VILLAGE_OPEN.id());
 					if (player.getX() >= 388) {
 						mes("The gates open very slowly.");
 						delay(3);

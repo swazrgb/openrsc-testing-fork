@@ -118,7 +118,7 @@ public class WatchTowerObstacles implements OpLocTrigger, OpBoundTrigger, UseNpc
 		}
 		else if (obj.getID() == WATCHTOWER_LEVER) {
 			changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), WATCHTOWER_LEVER_DOWNPOSITION, obj.getDirection(), obj.getType()));
-			addloc(obj.getWorld(), obj.getLoc(), 2000);
+			addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(2000));
 			player.message("You pull the lever");
 			if (player.getQuestStage(Quests.WATCHTOWER) == 10) {
 				player.message("The magic forcefield activates");
@@ -307,7 +307,7 @@ public class WatchTowerObstacles implements OpLocTrigger, OpBoundTrigger, UseNpc
 				give(player, ItemId.ROCK_CAKE.id(), 1);
 				player.incExp(Skill.THIEVING.id(), 64, true);
 				changeloc(obj, new GameObject(obj.getWorld(), obj.getLocation(), ROCK_CAKE_COUNTER_EMPTY, obj.getDirection(), obj.getType()));
-				addloc(obj.getWorld(), obj.getLoc(), 5000);
+				addloc(obj.getWorld(), obj.getLoc(), (int) config().scaledGameMs(5000));
 			}
 		}
 		else if (obj.getID() == ROCK_CAKE_COUNTER_EMPTY) {

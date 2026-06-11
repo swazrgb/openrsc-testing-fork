@@ -819,7 +819,7 @@ public final class Player extends Mob {
 		if (menuHandler != null) {
 			return true;
 		}
-		if (denyAllLogoutRequests && System.currentTimeMillis() - getLastClientActivity() < 30000) {
+		if (denyAllLogoutRequests && System.currentTimeMillis() - getLastClientActivity() < getConfig().scaledGameMs(30000)) {
 			return false;
 		}
 		if (inCombat() || getDuel().isDuelActive()) {
@@ -829,9 +829,10 @@ public final class Player extends Mob {
 	}
 
 	private boolean hasSatisfiedCooldown() {
-		return (System.currentTimeMillis() - getLastClientActivity() > 30000 || System.currentTimeMillis() - getCombatTimer() > 10000)
-			&& System.currentTimeMillis() - getAttribute("last_shot", (long) 0) > 10000
-			&& System.currentTimeMillis() - getLastExchangeTime() > 3000;
+		final long now = System.currentTimeMillis();
+		return (now - getLastClientActivity() > getConfig().scaledGameMs(30000) || now - getCombatTimer() > getConfig().scaledGameMs(10000))
+			&& now - getAttribute("last_shot", (long) 0) > getConfig().scaledGameMs(10000)
+			&& now - getLastExchangeTime() > getConfig().scaledGameMs(3000);
 	}
 
 	public boolean canReport() {
@@ -1577,7 +1578,7 @@ public final class Player extends Mob {
 	}
 
 	public boolean hasNoTradeConfirm(int atLeastMinutes) {
-		return System.currentTimeMillis() - getNoTradeConfirmTime() < Math.max(0L, (5L - atLeastMinutes)) * 60000;
+		return System.currentTimeMillis() - getNoTradeConfirmTime() < getConfig().scaledGameMs(Math.max(0L, (5L - atLeastMinutes)) * 60000);
 	}
 
 	public long getNoTradeConfirmTime() {
@@ -2900,7 +2901,7 @@ public final class Player extends Mob {
 	}
 
 	public void setSpellFail() {
-		lastSpellCast = System.currentTimeMillis() + 20000;
+		lastSpellCast = System.currentTimeMillis() + getConfig().scaledGameMs(20000);
 	}
 
 	public void startSleepEvent(final boolean bed) {
@@ -3650,11 +3651,12 @@ public final class Player extends Mob {
 	}
 
 	public long secondsUntillPool() {
-		return (90 - ((System.currentTimeMillis() - (getCache().hasKey("last_death") ? getCache().getLong("last_death") : 0)) / 1000));
+		final long elapsed = System.currentTimeMillis() - (getCache().hasKey("last_death") ? getCache().getLong("last_death") : 0);
+		return (getConfig().scaledGameMs(90000) - elapsed) / 1000;
 	}
 
 	public boolean canUsePool() {
-		return System.currentTimeMillis() - (getCache().hasKey("last_death") ? getCache().getLong("last_death") : 0) > 90000;
+		return System.currentTimeMillis() - (getCache().hasKey("last_death") ? getCache().getLong("last_death") : 0) > getConfig().scaledGameMs(90000);
 	}
 
 	public void addNpcKill(final Npc n, final boolean sendUpdate) {

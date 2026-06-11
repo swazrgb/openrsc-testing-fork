@@ -107,7 +107,7 @@ public class PiratesTreasure implements QuestInterface,
 			player.getWorld().replaceGameObject(obj,
 				new GameObject(obj.getWorld(), obj.getLocation(), HECTORS_CHEST_OPEN, obj.getDirection(),
 					obj.getType()));
-			player.getWorld().delayedSpawnObject(obj.getLoc(), 3000);
+			player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(3000));
 			player.getCarriedItems().remove(new Item(ItemId.CHEST_KEY.id()));
 			mes("All that is in the chest is a message");
 			delay(3);

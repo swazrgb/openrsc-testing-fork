@@ -942,7 +942,7 @@ public class PlagueCity implements QuestInterface, TalkNpcTrigger,
 				player.getWorld().replaceGameObject(obj,
 					new GameObject(obj.getWorld(), obj.getLocation(), 181, obj
 						.getDirection(), obj.getType()));
-				player.getWorld().delayedSpawnObject(obj.getLoc(), 2000);
+				player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(2000));
 				player.message("you go through the gate");
 				player.teleport(637, 3447, false);
 			} else {

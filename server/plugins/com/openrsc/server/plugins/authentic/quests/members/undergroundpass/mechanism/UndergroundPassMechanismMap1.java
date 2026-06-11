@@ -87,7 +87,7 @@ public class UndergroundPassMechanismMap1 implements UseInvTrigger, UseLocTrigge
 						player.getWorld().replaceGameObject(obj,
 							new GameObject(obj.getWorld(), obj.getLocation(), 727, obj.getDirection(), obj
 								.getType()));
-						player.getWorld().delayedSpawnObject(obj.getLoc(), 10000);
+						player.getWorld().delayedSpawnObject(obj.getLoc(), (int) config().scaledGameMs(10000));
 						player.teleport(702, 3420);
 						delay(2);
 						player.teleport(706, 3420);
@@ -121,7 +121,7 @@ public class UndergroundPassMechanismMap1 implements UseInvTrigger, UseLocTrigge
 			player.getCarriedItems().remove(new Item(ItemId.ROCKS.id()));
 			GameObject object = new GameObject(player.getWorld(), Point.location(697, 3441), 774, 2, 0);
 			player.getWorld().registerGameObject(object);
-			player.getWorld().delayedRemoveObject(object, 10000);
+			player.getWorld().delayedRemoveObject(object, (int) config().scaledGameMs(10000));
 			if (player.getX() <= 695) {
 				player.teleport(698, 3441);
 				delay(2);
@@ -139,7 +139,7 @@ public class UndergroundPassMechanismMap1 implements UseInvTrigger, UseLocTrigge
 			player.getCarriedItems().remove(new Item(ItemId.ROCKS.id()));
 			GameObject object = new GameObject(player.getWorld(), Point.location(714, 3418), 774, 0, 0);
 			player.getWorld().registerGameObject(object);
-			player.getWorld().delayedRemoveObject(object, 10000);
+			player.getWorld().delayedRemoveObject(object, (int) config().scaledGameMs(10000));
 			if (player.getY() >= 3418) {
 				player.teleport(715, 3416);
 			} else {
