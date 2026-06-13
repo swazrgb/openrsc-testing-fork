@@ -155,7 +155,19 @@ public final class TestSetup implements CommandTrigger {
             }
         }
 
-        // 5. Reset Falador castle internal wall-doors (F1 + F2) to closed.
+        // 5. Reset fatigue to 0. Fatigue is saved to the player profile on
+        //    logout and restored on login, so it leaks across tests that share
+        //    an account on a reused fork: a prior skilling test leaves the
+        //    account fatigued, the next test logs in still fatigued, and any
+        //    FatigueManager-wrapped script burns ticks sleeping it off before
+        //    it can act. That sleep lands inside tick-budget benchmarks
+        //    (SmelterInventoryDrainIT measured a 10-tick sleep at fatigue ~50,
+        //    blowing its 53-tick budget) as a load-correlated flake. testreset
+        //    is the fixture clean-slate, so it zeroes fatigue like it zeroes
+        //    stats/inventory; fatigue-specific tests set what they need after.
+        player.setFatigue(0);
+
+        // 6. Reset Falador castle internal wall-doors (F1 + F2) to closed.
         //    Pathfinder regression test cycles those floors and must start
         //    from a known door state; players from previous sessions may have
         //    left doors open. Scope is intentionally narrow — full-world door
@@ -185,7 +197,7 @@ public final class TestSetup implements CommandTrigger {
             }
         }
 
-        // 6. Reset quest stages + quest/gameplay cache flags to fresh-account
+        // 7. Reset quest stages + quest/gameplay cache flags to fresh-account
         //    defaults. Quest stages persist across testreset otherwise, and a
         //    completed quest left by an earlier test flips server dialog flows
         //    (e.g. the Al Kharid border guard waves quest finishers through
