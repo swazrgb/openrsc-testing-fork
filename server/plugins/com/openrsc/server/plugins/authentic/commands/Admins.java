@@ -44,11 +44,6 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import javax.net.ssl.SSLException;
-import java.io.File;
-import java.security.cert.CertificateException;
-import java.security.cert.CertificateExpiredException;
-import java.security.cert.CertificateNotYetValidException;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -125,6 +120,12 @@ public final class Admins implements CommandTrigger {
 			viewIpBan(player, command, args);
 		} else if (command.equalsIgnoreCase("viewipbanslist") || command.equalsIgnoreCase("viewipbanlist") || command.equalsIgnoreCase("checkipbanslist") || command.equalsIgnoreCase("checkipbanlist")) {
 			viewIpBansList(player);
+		} else if (command.equalsIgnoreCase("clearipmutes")) {
+			clearIpMutes(player);
+		} else if (command.equalsIgnoreCase("viewipmute") || command.equalsIgnoreCase("checkipmute")) {
+			viewIpMute(player, command, args);
+		} else if (command.equalsIgnoreCase("viewipmuteslist") || command.equalsIgnoreCase("viewipmutelist") || command.equalsIgnoreCase("checkipmuteslist") || command.equalsIgnoreCase("checkipmutelist")) {
+			viewIpMutesList(player);
 		} else if (command.equalsIgnoreCase("fixloggedincount")) {
 			recalcLoggedInCounts(player);
 		} else if (command.equalsIgnoreCase("getloggedincount")) {
@@ -270,8 +271,6 @@ public final class Admins implements CommandTrigger {
 			setDowntimeReportMillis(player, command, args);
 		} else if (command.equalsIgnoreCase("smtm") || command.equalsIgnoreCase("setmonitortimeoutmillis")) {
 			setMonitorTimeoutMillis(player, command, args);
-		} else if (command.equalsIgnoreCase("reloadsslcert") || command.equalsIgnoreCase("refreshsslcert")) {
-			reloadSSLCert(player);
 		} else if (command.equalsIgnoreCase("sqlerrorreportingtest")) {
 			sqlErrorReportingTest(player, command, args);
 		} else if (command.equalsIgnoreCase("mip") || command.equalsIgnoreCase("smip") || command.equalsIgnoreCase("setmonitorip") || command.equalsIgnoreCase("monitorip")) {
@@ -829,6 +828,51 @@ public final class Admins implements CommandTrigger {
 				sb = new StringBuilder(); //Reset the StringBuilder for the next line
 			}
 		}
+	}
+
+	private void viewIpMute(Player player, String command, String[] args) {
+		if (args.length < 1) {
+			player.message(badSyntaxPrefix + command.toUpperCase() + " (ip)");
+			return;
+		}
+		String ipToCheck = args[0];
+		HashMap<String, Long> ipMutes = player.getWorld().getServer().getPacketFilter().getIpMutes();
+
+		if (ipMutes.containsKey(ipToCheck)) {
+			Long muteTimestamp = ipMutes.get(ipToCheck);
+			String muteDate = (muteTimestamp == -1) ? "Never" : DateFormat.getInstance().format(muteTimestamp);
+			player.message(messagePrefix + "IP " + ipToCheck + " is muted. Unmute date: " + muteDate);
+		} else {
+			player.message(messagePrefix + "IP " + ipToCheck + " is not muted.");
+		}
+	}
+
+	private void viewIpMutesList(Player player) {
+		HashMap<String, Long> ipMutes = player.getWorld().getServer().getPacketFilter().getIpMutes();
+		if (ipMutes.isEmpty()) {
+			player.message(messagePrefix + "There are no muted IPs.");
+			return;
+		}
+		player.message(messagePrefix + "The following IPs are currently muted: ");
+		StringBuilder sb = new StringBuilder();
+		int count = 0;
+		for (String ip : ipMutes.keySet()) {
+			sb.append(ip);
+			count++;
+			//Append a comma only if this is not the last IP in the group of three and not the last IP overall
+			if (count % 3 != 0 && count != ipMutes.size()) {
+				sb.append(", ");
+			}
+			if (count % 3 == 0 || count == ipMutes.size()) {
+				player.message(sb.toString());
+				sb = new StringBuilder(); //Reset the StringBuilder for the next line
+			}
+		}
+	}
+
+	private void clearIpMutes(Player player) {
+		int removedIpAddresses = player.getWorld().getServer().clearAllIpMutes();
+		player.message(messagePrefix + "Cleared " + removedIpAddresses + " from the Muted IP Table.");
 	}
 
 	private void recalcLoggedInCounts(Player player) {
@@ -3488,50 +3532,4 @@ public final class Admins implements CommandTrigger {
 		player.message(messagePrefix + "The password for " + toName + " has been updated to the password from " + fromName);
 	}
 
-	private void reloadSSLCert(Player player) {
-		if (!player.getConfig().WANT_FEATURE_WEBSOCKETS) {
-			player.message("Websockets are currently not listening...!");
-			return;
-		}
-
-		if (player.getConfig().SSL_SERVER_CERT_PATH.trim().isEmpty() && player.getConfig().SSL_SERVER_KEY_PATH.trim().isEmpty()) {
-			player.message("Websocket certificate & private key file paths are not configured in connections.conf");
-			return;
-		}
-
-		if (player.getConfig().SSL_SERVER_CERT_PATH.trim().isEmpty()) {
-			player.message("Websocket certificate file path is not configured in connections.conf");
-			return;
-		}
-
-		if (player.getConfig().SSL_SERVER_KEY_PATH.trim().isEmpty()) {
-			player.message("Websocket private key file path is not configured in connections.conf");
-			return;
-		}
-
-		if (!(new File(player.getConfig().SSL_SERVER_CERT_PATH.trim())).exists()) {
-			player.message("Websocket certificate file does not exist at " + player.getConfig().SSL_SERVER_CERT_PATH);
-			return;
-		}
-		if (!(new File(player.getConfig().SSL_SERVER_KEY_PATH.trim())).exists()) {
-			player.message("Websocket private key file does not exist at " + player.getConfig().SSL_SERVER_KEY_PATH);
-			return;
-		}
-
-		try {
-			player.getWorld().getServer().refreshWebsocketSSLContext(player);
-		} catch (CertificateExpiredException certExpiredEx) {
-			player.message("New certificate is expired...! Make sure you've replaced it.");
-		} catch (CertificateNotYetValidException certNotYetValidEx) {
-			player.message("New certificate is not yet valid...! Unable to use.");
-		} catch (SSLException | CertificateException sslex) {
-			player.message("New certificate could not be parsed as a valid X.509 certificate file.");
-		} catch (Exception ex) {
-			player.message("Generic error occurred while reloading websocket sslcontext.");
-			player.message("Cert path: " + player.getConfig().SSL_SERVER_CERT_PATH);
-			player.message("Key path: " + player.getConfig().SSL_SERVER_KEY_PATH);
-			player.message("Check server logs for more information.");
-			LOGGER.error(ex);
-		}
-	}
 }
