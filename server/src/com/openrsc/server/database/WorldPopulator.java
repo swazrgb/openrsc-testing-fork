@@ -189,6 +189,16 @@ public final class WorldPopulator {
 		return world;
 	}
 
+	/**
+	 * The authoritative list of every scenery/boundary location loaded from the
+	 * world data at startup. Retained even for objects later removed from a
+	 * {@link com.openrsc.server.model.world.region.Region} (e.g. a slashed web),
+	 * so fixtures can re-derive an object's original loc to force-respawn it.
+	 */
+	public ArrayList<GameObjectLoc> getGameObjectLocs() {
+		return gameobjlocs;
+	}
+
 	private void loadCustomLocs(LocType type) {
 		switch (type) {
 			case Boundary: {

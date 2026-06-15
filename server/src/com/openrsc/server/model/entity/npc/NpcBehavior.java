@@ -37,11 +37,9 @@ public class NpcBehavior {
 
 	private boolean draynorManorSkeleton;
 	private boolean blackKnightsFortress;
-	private int tickFactor;
 
 	NpcBehavior(final Npc npc) {
 		this.npc = npc;
-		this.tickFactor = (int)Math.ceil(640.0 / npc.getConfig().GAME_TICK);
 		this.blackKnightsFortress = npc.getLoc().startX() > 274 && npc.getLoc().startX() < 283
 			&& npc.getLoc().startY() > 432 && npc.getLoc().startY() < 441;
 		this.draynorManorSkeleton = npc.getID() == NpcId.SKELETON_LVL21.id()
@@ -75,7 +73,7 @@ public class NpcBehavior {
 		} else if (state == State.RETREAT || state == State.TACKLE_RETREAT) {
 			//NPCs only stop "retreating" after ~10 seconds authentically, even if their path is finished.
 			//We can also cast and range at retreating enemies without them responding, so we need to clear that so they respond appropriately.
-			if (npc.finishedPath() && checkCombatTimer(npc.getCombatTimer(), 15 * tickFactor)) {
+			if (npc.finishedPath() && checkCombatTimer(npc.getCombatTimer(), 15)) {
 				npc.setLastCombatState(CombatState.WAITING);
 				setRoaming();
 			}
@@ -102,7 +100,7 @@ public class NpcBehavior {
 		}
 
 		// Check if NPC will aggro
-		if (checkCombatTimer(npc.getCombatTimer(), 5 * tickFactor)) {
+		if (checkCombatTimer(npc.getCombatTimer(), 5)) {
 			if ((npc.getDef().isAggressive() && !draynorManorSkeleton) || npc.getLocation().inWilderness() || (blackKnightsFortress)) {
 
 				// We loop through all players in view.
@@ -116,7 +114,7 @@ public class NpcBehavior {
 					}
 
 					// Remove the opponent if the player has not been engaged in > 10 seconds
-					if (npc.getLastOpponent() != null && npc.getLastOpponent().equals(player) && checkCombatTimer(npc.getLastOpponent().getCombatTimer(), 15 * tickFactor)) {
+					if (npc.getLastOpponent() != null && npc.getLastOpponent().equals(player) && checkCombatTimer(npc.getLastOpponent().getCombatTimer(), 15)) {
 						npc.setLastOpponent(null);
 						setRoaming();
 					}
@@ -154,8 +152,9 @@ public class NpcBehavior {
 		}
 
 		// If NPC has not moved and is out of combat
-		// and is finished its previous path.
-		if (checkCombatTimer(lastMovement, 5 * tickFactor) && checkCombatTimer(npc.getCombatTimer(), 5 * tickFactor) && npc.finishedPath()) {
+		// and is finished its previous path. Timers are tick-proportional: a faster
+		// GAME_TICK makes NPCs wander proportionally more often in wall-clock time.
+		if (checkCombatTimer(lastMovement, 5) && checkCombatTimer(npc.getCombatTimer(), 5) && npc.finishedPath()) {
 			lastMovement = System.currentTimeMillis();
 			int rand = DataConversions.random(0, 1);
 
@@ -209,7 +208,7 @@ public class NpcBehavior {
 
 		// If target is not waiting for "run away" timer, send them chasing
 		lastMovement = System.currentTimeMillis();
-		int numTicks = target.getCombatState() == CombatState.RUNNING ? 5 * tickFactor : (int)Math.ceil(640.0 / target.getConfig().GAME_TICK);
+		int numTicks = target.getCombatState() == CombatState.RUNNING ? 5 : 1;
 		if (checkCombatTimer(target.getCombatTimer(), numTicks)) {
 			if (npc.getWorld().getServer().getConfig().WANT_IMPROVED_PATHFINDING)
 				npc.walkToEntityAStar(target.getX(), target.getY());
@@ -261,7 +260,7 @@ public class NpcBehavior {
 
 		// This case happens when the npc had a target that has
 		// ran away. It will only change its state after 5 ticks.
-		else if (!npc.inCombat() && checkCombatTimer(npc.getCombatTimer(), 5 * tickFactor)) {
+		else if (!npc.inCombat() && checkCombatTimer(npc.getCombatTimer(), 5)) {
 			npc.setExecutedAggroScript(false);
 
 			// If there is a valid target and NPC is aggressive, set AGGRO and target.
